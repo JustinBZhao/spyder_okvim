@@ -169,6 +169,13 @@ class OkVim(SpyderDockablePlugin):  # pylint: disable=R0904
         )
         esc_shortcut.setContext(Qt.WidgetWithChildrenShortcut)
 
+        ctrl_lbr_shortcut = QShortcut(
+            QKeySequence("Ctrl+["),
+            editorsplitter,
+            vim_cmd.commandline.setFocus,
+        )
+        ctrl_lbr_shortcut.setContext(Qt.WidgetWithChildrenShortcut)
+
     @on_plugin_available(plugin=Plugins.Preferences)
     def on_preferences_available(self) -> None:
         """Connect when preferences available."""
